@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Recommendation Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Federated MovieLens Demo</p>
+          <h1>Movie Recommendations</h1>
+        </div>
+        <div class="api-pill">API: localhost:5000</div>
+      </header>
+
+      <div class="workspace">
+        <aside class="sidebar">
+          <div class="control-panel">
+            <label for="user-id-input">MovieLens User ID</label>
+            <div class="input-group">
+              <input
+                id="user-id-input"
+                type="number"
+                min="1"
+                placeholder="1, 50, 100, 610"
+              >
+              <button id="recommend-btn" type="button">Run</button>
+            </div>
+          </div>
+
+          <div id="loader" class="status hidden">Loading recommendations...</div>
+          <div id="error-box" class="status error hidden"></div>
+
+          <section id="model-panel" class="model-panel hidden">
+            <div class="section-label">Models</div>
+            <div id="model-tabs" class="model-tabs"></div>
+          </section>
+        </aside>
+
+        <section id="results-section" class="results empty-state">
+          <div class="results-header">
+            <div>
+              <h2 id="results-heading">Select a user to begin</h2>
+              <p id="results-stats" class="results-stats">Compare global and client model recommendations in one place.</p>
+            </div>
+            <div id="rating-summary" class="rating-summary hidden"></div>
+          </div>
+
+          <div id="results-grid" class="results-grid">
+            <div class="placeholder">
+              <span class="placeholder-icon">?</span>
+              <p>Enter a user ID and run recommendations.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <template id="movie-row-template">
+    <article class="movie-row">
+      <div class="rank-cell"></div>
+      <div class="movie-main">
+        <div class="movie-title"></div>
+        <div class="movie-meta"></div>
+      </div>
+      <div class="rating-cell"></div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
